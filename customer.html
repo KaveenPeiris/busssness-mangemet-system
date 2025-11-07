@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Form & List</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+
+  <div class="container">
+    <div class="slides" id="slideContainer">
+
+      <!-- === Slide 1: Customer Form === -->
+      <div class="slide" id="formSlide">
+        <h1>Customer Information Form</h1>
+
+        <label for="name">Name:</label><br>
+        <input type="text" id="name" placeholder="Enter customer name"><br>
+
+        <label for="age">Age:</label><br>
+        <input type="text" id="age" placeholder="Enter customer age"><br>
+
+        <label for="contact">Contact Number:</label><br>
+        <input type="text" id="contact" placeholder="Enter contact number"><br>
+
+        <label for="address">Address:</label><br>
+        <input type="text" id="address" placeholder="Enter customer address"><br>
+
+        <label for="email">Email:</label><br>
+        <input type="text" id="email" placeholder="Enter customer email"><br>
+
+        <input type="button" value="Submit" onclick="addCustomer()">
+      </div>
+
+      <!-- === Slide 2: Customer List === -->
+      <div class="slide" id="listSlide">
+        <h1>Customer List</h1>
+        <table id="tblCustomerList">
+          <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Contact</th>
+            <th>Address</th>
+            <th>Email</th>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- Navigation Buttons -->
+    <div class="nav-buttons">
+      <button onclick="showSlide(0)">Customer Form</button>
+      <button onclick="showSlide(1)">Customer List</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

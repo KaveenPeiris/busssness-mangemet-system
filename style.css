@@ -1,0 +1,248 @@
+/* === Background Animation === */
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  overflow: hidden;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(-45deg, #1A2A80, #2563eb, #33A1E0, #6EE7B7);
+  background-size: 400% 400%;
+  animation: gradientMove 10s ease infinite;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* === Container === */
+.container {
+  width: 85%;
+  max-width: 900px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  box-shadow: 0 0 25px rgba(0,0,0,0.2);
+  overflow: hidden;
+  position: relative;
+}
+
+/* === Slide Area === */
+.slides {
+  display: flex;
+  width: 200%;
+  transition: transform 0.7s ease;
+}
+
+/* === Individual Slide === */
+.slide {
+  width: 50%;
+  padding: 40px;
+  box-sizing: border-box;
+  color: white;
+}
+
+/* === Input & Table Styling === */
+input[type="text"], textarea {
+  width: 100%;
+  padding: 10px;
+  margin: 6px 0;
+  border: none;
+  border-radius: 8px;
+  outline: none;
+}
+
+input[type="button"], button {
+  display: block;
+  margin: 20px auto;
+  padding: 12px 30px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+input[type="button"]:hover, button:hover {
+  background: #1d4ed8;
+  box-shadow: 0 0 20px #33A1E0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  color: #111827;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+table th, table td {
+  padding: 10px;
+  border: 1px solid #ddd;
+  text-align: center;
+}
+
+table th {
+  background-color: #2563eb;
+  color: white;
+}
+
+/* === Slide Navigation Buttons === */
+.nav-buttons {
+  text-align: center;
+  padding: 20px;
+}
+
+.nav-buttons button {
+  background: rgba(255,255,255,0.2);
+  border: 1px solid white;
+  color: white;
+  margin: 5px;
+  transition: 0.3s;
+}
+
+.nav-buttons button:hover {
+  background: white;
+  color: #2563eb;
+}
+/* === Background Animation === */
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(-45deg, #0f172a, #2563eb, #33A1E0, #6EE7B7);
+  background-size: 400% 400%;
+  animation: gradientShift 10s ease infinite;
+  overflow: hidden;
+  color: white;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* === Home layout (split left and right) === */
+.home-layout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  border-radius: 20px;
+  padding: 60px 80px;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.3);
+  animation: fadeIn 1.5s ease-in-out;
+  width: 70%;
+  max-width: 1100px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* === Left Section === */
+.home-container {
+  width: 55%;
+}
+
+.home-container h1 {
+  font-size: 40px;
+  margin-bottom: 20px;
+  letter-spacing: 2px;
+  color: #fff;
+  text-shadow: 0 0 20px rgba(255,255,255,0.2);
+}
+
+.home-container p {
+  font-size: 18px;
+  color: #E0F2FE;
+  margin-bottom: 40px;
+}
+
+/* === Buttons === */
+.nav-button {
+  display: inline-block;
+  margin: 15px;
+  padding: 15px 40px;
+  background: rgba(255,255,255,0.2);
+  color: white;
+  border: 2px solid white;
+  border-radius: 12px;
+  font-size: 18px;
+  text-decoration: none;
+  transition: 0.4s;
+  backdrop-filter: blur(10px);
+}
+
+.nav-button:hover {
+  background: white;
+  color: #2563eb;
+  transform: scale(1.05);
+  box-shadow: 0 0 30px rgba(255,255,255,0.4);
+}
+
+/* === Right Section (Logo) === */
+.logo-container {
+  width: 40%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.logo-container img {
+  width: 250px;
+  height: auto;
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.3);
+  transition: transform 0.4s ease;
+}
+
+.logo-container img:hover {
+  transform: scale(1.08);
+}
+
+/* === Floating Circles === */
+.circle {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.4;
+  animation: float 10s infinite ease-in-out;
+}
+
+.circle:nth-child(1) {
+  width: 150px; height: 150px;
+  background: #33A1E0;
+  top: 10%; left: 10%;
+  animation-delay: 0s;
+}
+
+.circle:nth-child(2) {
+  width: 200px; height: 200px;
+  background: #2563eb;
+  bottom: 10%; right: 15%;
+  animation-delay: 2s;
+}
+
+.circle:nth-child(3) {
+  width: 100px; height: 100px;
+  background: #6EE7B7;
+  bottom: 20%; left: 25%;
+  animation-delay: 4s;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-30px); }
+}

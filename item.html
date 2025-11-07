@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Item Form & List</title>
+
+<!-- SweetAlert -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+  <div class="slides" id="slideContainer">
+
+    <!-- === Slide 1: Item Form === -->
+    <div class="slide" id="formSlide">
+      <h1>Item Form</h1>
+      <label for="name">Name:</label><br>
+      <input type="text" id="name" placeholder="Enter item name"><br>
+
+      <label for="Price">Price:</label><br>
+      <input type="text" id="Price" placeholder="Enter item price"><br>
+
+      <label for="Quantity">Quantity:</label><br>
+      <input type="text" id="Quantity" placeholder="Enter item quantity"><br>
+
+      <label for="Description">Description:</label><br>
+      <input type="text" id="Description" placeholder="Enter item description"><br>
+
+      <input type="button" value="Submit" onclick="addItem()">
+    </div>
+
+    <!-- === Slide 2: Item List === -->
+    <div class="slide" id="listSlide">
+      <h1>Item List</h1>
+      <table id="tblItemList">
+        <tr>
+          <th>Name</th>
+          <th>Price</th>
+          <th>Quantity</th>
+          <th>Description</th>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- Navigation Buttons -->
+  <div class="nav-buttons">
+    <button onclick="showSlide(0)">Item Form</button>
+    <button onclick="showSlide(1)">Item List</button>
+  </div>
+</div>
+
+<script>
+let currentSlide = 0;
+const ItemList = [];
+
+function showSlide(index) {
+  const slideContainer = document.getElementById("slideContainer");
+  currentSlide = index;
+  slideContainer.style.transform = `translateX(-${index * 50}%)`;
+}
+
+function addItem() {
+  const name = document.getElementById("name").value;
+  const price = document.getElementById("Price").value;
+  const quantity = document.getElementById("Quantity").value;
+  const description = document.getElementById("Description").value;
+
+  if (!name || !price || !quantity || !description) {
+    Swal.fire({
+      icon: "warning",
+      title: "Please fill all fields!",
+    });
+    return;
+  }
+
+  const item = { name, price, quantity, description };
+  ItemList.push(item);
+
+  updateTable();
+
+  Swal.fire({
+    position: "top-end",
+    icon: "success",
+    title: "Item added successfully!",
+    showConfirmButton: false,
+    timer: 1500
+  });
+
+  document.getElementById("name").value = "";
+  document.getElementById("Price").value = "";
+  document.getElementById("Quantity").value = "";
+  document.getElementById("Description").value = "";
+}
+
+function updateTable() {
+  const table = document.getElementById("tblItemList");
+  let body = `
+    <tr>
+      <th>Name</th>
+      <th>Price</th>
+      <th>Quantity</th>
+      <th>Description</th>
+    </tr>
+  `;
+
+  ItemList.forEach(item => {
+    body += `
+      <tr>
+        <td>${item.name}</td>
+        <td>${item.price}</td>
+        <td>${item.quantity}</td>
+        <td>${item.description}</td>
+      </tr>
+    `;
+  });
+
+  table.innerHTML = body;
+}
+</script>
+
+</body>
+</html>
