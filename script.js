@@ -1,5 +1,18 @@
 let currentSlide = 0;
-const customerList = [];
+const customerList = JSON.parse(localStorage.getItem('customerList')) || [];
+ const itemList = JSON.parse(localStorage.getItem('itemList')) || [];
+//const itemList = [];
+ 
+// console.log(customerList);
+console.log(itemList);
+
+if (customerList.length > 0) {`                                           `
+  updateCustomerTable();
+}
+
+if (itemList.length > 0) {
+  updateTable();
+}
 
 function showSlide(index) {
   const slideContainer = document.getElementById("slideContainer");
@@ -24,8 +37,10 @@ function addCustomer() {
 
   const customer = { name, age, contact, address, email };
   customerList.push(customer);
-  updateTable();
-
+  
+  localStorage.setItem("customerList", JSON.stringify(customerList));
+  updateCustomerTable();
+  
   Swal.fire({
     position: "top-end",
     icon: "success",
@@ -43,10 +58,10 @@ function addCustomer() {
 
   // Move to list slide automatically
   showSlide(1);
+  
 }
 
-function updateTable() {
-  const table = document.getElementById("tblCustomerList");
+function updateCustomerTable() {
   let body = `
     <tr>
       <th>Name</th>
@@ -69,7 +84,8 @@ function updateTable() {
     `;
   });
 
-  table.innerHTML = body;
+  
+  document.getElementById('tblCustomerList').innerHTML = body;
 }
 
 function showSlide(index) {
@@ -79,6 +95,8 @@ function showSlide(index) {
 }
 
 function addItem() {
+  console.log('additemmethod');
+  
   const itemCode = document.getElementById("itemCode").value;
   const itemName = document.getElementById("itemName").value;
   const itemPrice = document.getElementById("itemPrice").value;
@@ -95,7 +113,10 @@ function addItem() {
 
   const item = { itemCode, itemName, itemPrice, itemQty, itemDesc };
   itemList.push(item);
-  updateTable();
+  
+  localStorage.setItem("itemList", JSON.stringify(itemList));
+  console.log(itemList);
+  updateItemTable();
 
   Swal.fire({
     position: "top-end",
@@ -115,7 +136,7 @@ function addItem() {
   showSlide(1); // move to list
 }
 
-function updateTable() {
+function updateItemTable() {
   const table = document.getElementById("tblItemList");
   let body = `
     <tr>
@@ -127,21 +148,15 @@ function updateTable() {
     </tr>
   `;
 
-localStorage.setItem("itemList", JSON.stringify(itemList));
+// localStorage.setItem("itemList", JSON.stringify(itemList));
   
-Swal.fire({
-    position: "top-end",
-    icon: "success",
-    title: "Item added successfully!",
-    showConfirmButton: false,
-    timer: 1500
-  });
-
-
-
-
-
-
+// Swal.fire({
+//     position: "top-end",
+//     icon: "success",
+//     title: "Item added successfully!",
+//     showConfirmButton: false,
+//     timer: 1500
+//   });
 
   itemList.forEach(item => {
     body += `
